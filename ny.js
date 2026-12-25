@@ -153,48 +153,17 @@
   /* ---------- giriş bölməsi ---------- */
   const hero = $('#hero');
   hero.classList.add('ny-h');
-  // səma: ulduzlar + axan ulduzlar
-  let sky = '<div class="ny-sky" aria-hidden="true">';
-  for (let k = 0; k < 34; k++) sky += `<i class="st${k % 6 ? '' : ' b'}" style="left:${rnd(0, 100).toFixed(1)}%;top:${rnd(2, 88).toFixed(1)}%;--t:${rnd(2, 5).toFixed(1)}s;--d:${(-rnd(0, 5)).toFixed(1)}s"></i>`;
-  sky += '<i class="sh" style="--x:78%;--y:12%"></i><i class="sh" style="--x:95%;--y:30%"></i></div>';
   // sallanan şarlar: kənarlarda, məzmunun üstünə düşmür
   const BALLS = [['5%', 58, 26, 'radial-gradient(circle at 35% 30%,#fffaf1,#f4ead6 50%,#a88c66)'], ['14%', 104, 20, 'radial-gradient(circle at 35% 30%,#fff3c4,#d4b06a 50%,#7d5a22)'],
     ['85%', 120, 22, 'radial-gradient(circle at 35% 30%,#d9a37c,#8a5236 55%,#3c2217)'], ['94%', 66, 28, 'radial-gradient(circle at 35% 30%,#fff3c4,#d4b06a 50%,#7d5a22)']];
   const balls = `<div class="ny-bbs">${BALLS.map(([x, l, s, g], k) => `<span class="ny-ball" role="presentation" style="--x:${x};--l:${l}px;--s:${s}px;--g:${g};--t:${(2.2 + k * .45).toFixed(2)}s;--d:${(-k * .7).toFixed(1)}s"><b></b></span>`).join('')}</div>`;
-  // çələng-halqa (qızılı yarpaqlar, süd rəngli giləmeyvə, qızılı şarlar və bant) — loqo ortada
-  const FIR = ['#a8803d', '#c99f55', '#7d5a22', '#d4b06a', '#8f6c33'];
-  let wr = '<svg class="wr" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="nyR" cx=".35" cy=".3"><stop offset="0" stop-color="#fffaf1"/><stop offset=".55" stop-color="#f4ead6"/><stop offset="1" stop-color="#a88c66"/></radialGradient>'
-    + '<radialGradient id="nyG" cx=".35" cy=".3"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#d4b06a"/><stop offset="1" stop-color="#7d5a22"/></radialGradient>'
-    + '<linearGradient id="nyB" x1="0" x2="1"><stop offset="0" stop-color="#8a6a2b"/><stop offset=".5" stop-color="#e6c88a"/><stop offset="1" stop-color="#8a6a2b"/></linearGradient></defs>';
-  const N = 150;
-  for (let k = 0; k < N; k++) {
-    const ring = k % 3, a = (k / N) * Math.PI * 2 + ring * .09, r = [72, 81, 89][ring] + rnd(-2.5, 2.5), x = 100 + Math.cos(a) * r, y = 100 + Math.sin(a) * r;
-    const rot = a * 57.3 + 90 + rnd(-38, 38), len = rnd(9, 14);
-    // yerləşmə <g>-də: CSS animasiyasının transform-u SVG transform atributunu əzməsin
-    wr += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)})"><path class="lf" style="--d:${(.15 + (k / N) * 1.1).toFixed(2)}s" fill="${FIR[(Math.random() * FIR.length) | 0]}" d="M0 ${-len}C3 ${-len / 2} 3 ${len / 2} 0 ${len}C-3 ${len / 2} -3 ${-len / 2} 0 ${-len}Z"/></g>`;
-  }
-  for (let k = 0; k < 9; k++) { const a = (k / 9) * Math.PI * 2 - 1.2, r = 81; // giləmeyvə üçlükləri
-    for (let j = 0; j < 3; j++) wr += `<circle class="lf" style="--d:${(1 + k * .05).toFixed(2)}s" cx="${(100 + Math.cos(a) * r + [-3, 3, 0][j]).toFixed(1)}" cy="${(100 + Math.sin(a) * r + [0, 0, -4][j]).toFixed(1)}" r="3" fill="url(#nyR)"/>`; }
-  for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2 - .6, r = 86; // qızılı şarlar
-    wr += `<circle class="lf" style="--d:${(1.1 + k * .06).toFixed(2)}s" cx="${(100 + Math.cos(a) * r).toFixed(1)}" cy="${(100 + Math.sin(a) * r).toFixed(1)}" r="5.5" fill="url(#nyG)"/>`; }
-  wr += '<g class="bo"><path fill="url(#nyB)" d="M100 176c-6-10-26-20-32-12s6 20 32 14z"/><path fill="url(#nyB)" d="M100 176c6-10 26-20 32-12s-6 20-32 14z"/>'
-    + '<path fill="#a8803d" d="M98 178l-12 22 8-3 3 7 6-24zM102 178l12 22-8-3-3 7-6-24z"/><circle cx="100" cy="177" r="5.5" fill="#f1d9a0"/></g></svg>';
-  const mk = $('.mk', hero);
-  const wrap = document.createElement('div'); wrap.className = 'ny-wr'; wrap.innerHTML = wr;
-  mk.replaceWith(wrap); wrap.appendChild(mk);
-  setTimeout(() => $$('.lf,.bo', wrap).forEach((e) => e.removeAttribute('class')), 2600); // açılışdan sonra yarpaqlar statik: 150 bitmiş animasiya scroll-u ağırlaşdırırdı
-  hero.insertAdjacentHTML('afterbegin', sky + balls);
-  wrap.insertAdjacentHTML('afterend', '<div class="ny-yr" aria-hidden="true">2027</div>');
-  $('p[data-t="sub"]', hero).insertAdjacentHTML('afterend', '<div class="ny-lbl" data-t="nyLeft"></div><div class="ny-cd" id="nycd" role="timer"></div>');
+  const pour = $('#pour .pour-in');
+  pour.insertAdjacentHTML('beforeend', balls);
+  hero.insertAdjacentHTML('afterbegin', '<div class="ny-lbl" data-t="nyLeft"></div><div class="ny-cd" id="nycd" role="timer"></div>');
 
   // şara toxunanda fırlanır + qığılcım
-  hero.addEventListener('click', (e) => { const b = e.target.closest('.ny-ball'); if (!b) return; b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin');
+  pour.addEventListener('click', (e) => { const b = e.target.closest('.ny-ball'); if (!b) return; b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin');
     const r = $('b', b).getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 12, .8); });
-
-  // axan ulduzlar
-  if (!R) { const sh = $$('.ny-sky .sh', hero); let k = 0;
-    const fire = () => { const s = sh[k++ % sh.length]; s.style.setProperty('--y', rnd(4, 30).toFixed(0) + '%'); s.style.setProperty('--x', rnd(60, 100).toFixed(0) + '%'); s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); setTimeout(fire, rnd(2600, 5200)); };
-    setTimeout(fire, 2200); }
 
   // geri sayım
   const cd = $('#nycd'); let prev = [];
@@ -209,10 +178,7 @@
   count(); setInterval(count, 1000);
 
   new IntersectionObserver(([e]) => document.documentElement.classList.toggle('ny-hoff', !e.isIntersecting)).observe(hero);
-
-  // aşağı sürüşdükcə halqa yavaşca uzaqlaşır
-  if (!R) { let tick = false; addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; const y = scrollY; if (y > 700) return;
-    wrap.style.transform = `translateY(${y * .22}px) scale(${1 - y * .00035})`; wrap.style.opacity = String(Math.max(0, 1 - y / 620)); }); }, { passive: true }); }
+  new IntersectionObserver(([e]) => document.documentElement.classList.toggle('ny-poff', !e.isIntersecting)).observe(pour);
 
   /* ---------- Bayram seçimi: hədiyyə kimi bağlı kartlar ---------- */
   const BOW = '<svg viewBox="0 0 84 64" aria-hidden="true"><path fill="#c99f55" d="M42 30C30 8 6 4 6 20s24 16 36 10z"/><path fill="#e6c88a" d="M42 30C54 8 78 4 78 20S54 36 42 30z"/>'

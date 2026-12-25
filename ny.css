@@ -32,15 +32,6 @@ html.ny body { background: radial-gradient(140% 46% at 50% -8%, #5a3422 0%, rgba
 
 /* ---------- giriş bölməsi: səma + çələng-halqa + geri sayım ---------- */
 .hero.ny-h { position: relative; padding-top: 44px; isolation: isolate; }
-.ny-sky { position: absolute; top: 0; left: 50%; width: 100vw; height: 520px; transform: translateX(-50%); z-index: -1; pointer-events: none; overflow: hidden;
-  -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
-.ny-sky .st { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff6dc; animation: ny-tw var(--t) ease-in-out var(--d) infinite; }
-.ny-sky .st.b { width: 3px; height: 3px; box-shadow: 0 0 6px 1px rgba(255,236,190, .7); }
-.ny-sky .sh { position: absolute; top: var(--y); left: var(--x); width: 130px; height: 1.5px; border-radius: 2px;
-  background: linear-gradient(90deg, rgba(255,240,200, 0), #fff3d0); transform: rotate(-24deg) translateX(0); opacity: 0; }
-.ny-sky .sh.go { animation: ny-shoot 1.1s cubic-bezier(.3, .1, .3, 1) forwards; }
-@keyframes ny-shoot { 0% { opacity: 0; transform: rotate(-24deg) translateX(0) scaleX(.3); } 15% { opacity: 1; } 100% { opacity: 0; transform: rotate(-24deg) translateX(-260px) scaleX(1); } }
-
 /* sallanan şarlar (toxunanda fırlanır) */
 .ny-bbs { position: absolute; top: 0; left: 50%; width: 100vw; transform: translateX(-50%); height: 0; z-index: 2; }
 .ny-ball { position: absolute; top: -10px; left: var(--x); width: 2px; height: var(--l); transform-origin: 50% 0; pointer-events: auto; cursor: pointer;
@@ -54,17 +45,6 @@ html.ny body { background: radial-gradient(140% 46% at 50% -8%, #5a3422 0%, rgba
 @keyframes ny-swing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
 @keyframes ny-spin { 0% { transform: scale(1) rotate(0); } 40% { transform: scale(1.25) rotate(200deg); } 100% { transform: scale(1) rotate(360deg); } }
 
-.ny-wr { position: relative; width: min(66vw, 270px); aspect-ratio: 1; margin: 0 auto; will-change: transform; }
-.ny-wr > svg.wr { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.ny-wr .mk { position: absolute; left: 24%; top: 21%; width: 52%; margin: 0; color: var(--blue); clip-path: circle(0% at 50% 50%); animation: sweep 1.2s var(--ease) .5s forwards; }
-.ny-wr .lf { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: ny-pop .55s var(--spring) var(--d) forwards; }
-.ny-wr .bo { transform-box: fill-box; transform-origin: 50% 0; transform: translateY(-30px) scale(.4); opacity: 0; animation: ny-bow .9s var(--spring) 1.25s forwards; }
-@keyframes ny-pop { to { transform: scale(1); } }
-@keyframes ny-bow { to { transform: none; opacity: 1; } }
-
-.ny-yr { margin-top: 6px; font-family: var(--serif); font-size: clamp(34px, 9vw, 52px); line-height: 1; letter-spacing: .14em; padding-left: .14em;
-  background: linear-gradient(100deg, #b38a45 0%, #f6e3b0 22%, #b38a45 38%, #d4b06a 100%) 0 0 / 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: ny-shine 5s ease-in-out 1.6s infinite; }
 @keyframes ny-shine { 0% { background-position: 100% 0; } 35%, 100% { background-position: -20% 0; } }
 
 .ny-cd { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
@@ -148,13 +128,13 @@ html.ny footer::before { content: ''; position: absolute; left: 0; right: 0; top
   background: linear-gradient(100deg, #b38a45 0%, #f6e3b0 22%, #b38a45 38%, #d4b06a 100%) 0 0 / 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: ny-shine 5s ease-in-out infinite; }
 
 /* giriş bölməsi ekrandan çıxanda onun animasiyaları dayanır (scroll yüngül qalsın) */
-html.ny-hoff :is(.ny-sky, .ny-bbs) { visibility: hidden; }
-html.ny-hoff :is(.ny-sky *, .ny-ball, .ny-yr, .ny-cd b) , html.ny-hoff.ny .club::after { animation-play-state: paused; }
+html.ny-poff .ny-bbs { display: none; }
+html.ny-hoff .ny-cd b, html.ny-hoff.ny .club::after { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ny-snow, .ny-garc, .ny-sky .sh, .ny-fl { display: none; }
-  .ny-gar i, .ny-sky .st, .ny-ball, .ny-wr .lf, .ny-wr .bo, .ny-wr .mk, .ny-yr, .ny-wish, html.ny .club::after, .ny-sb { animation: none !important; }
-  .ny-wr .lf, .ny-wr .bo, .ny-sb { transform: none; opacity: 1; } .ny-wr .mk { clip-path: none; }
+  .ny-snow, .ny-garc, .ny-fl { display: none; }
+  .ny-gar i, .ny-ball, .ny-wish, html.ny .club::after, .ny-sb { animation: none !important; }
+  .ny-sb { transform: none; opacity: 1; }
   html.ny .card { transform: none; }
   .fc .ny-rib { display: none; }
 }
