@@ -8,5 +8,7 @@ Açmaq: `python3 -m http.server 5840`, sonra http://localhost:5840/
 - Rococo Club kartı saxtadır: məlumat heç yerə göndərilmir.
 - İlk commit canlı menyunun olduğu kimi surətidir, ikinci commit loqo rəngləri və ayrılmış bağlantılardır.
 
-## İlk səhifə: qəhvə tökülür
-`pour.js` + `pour.css`, şəkillər `img/pour/`. Şəkillər `tools/stekan.py` ilə `img/l/salep.webp` fotosundan hazırlanıb.
+## İlk səhifə: köpükdə loqo, sonra masa
+`pour.js` + `pour.css` scroll ilə `img/kadr/{tel,pc}` kadrlarını oynadır, sonra `img/masa` məhsulları masaya qonur.
+
+Kadrları yenidən hazırlamaq (hər dəst ~14 dəqiqə): `tools/kopuk.py` (köpük + loqo) → `tools/sehne.py` (Blender) → `node tools/kadr.mjs`. Aralıq fayllar `~/rococco-render`-dədir. `tools/masa.py` rembg kəsimlərindən məhsul şəkillərini düzəldir.
