@@ -3,7 +3,7 @@
 (async () => {
   const key = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/ə/g, 'e').replace(/[^a-z0-9]+/g, '').replace(/(.)\1+/g, '$1'); // İce = Ice, Cappucino = Cappuccino
   let d;
-  try { d = await (await fetch('/api/public/menu' + location.search, { cache: 'no-store' })).json(); } catch (e) { return; }
+  try { d = await (await fetch('menu.json', { cache: 'no-store' })).json(); } catch (e) { return; }
   if (!d || !Array.isArray(d.products)) return;
   const pos = new Map(d.products.map((p) => [key(p.name), p]));
   const ALIAS = { 'Trüfel şokoladı': 'Trüfel şokolad', 'Şokoladlı kruasan': 'Kruasan şkalad' }; // POS-da başqa adla yazılıb

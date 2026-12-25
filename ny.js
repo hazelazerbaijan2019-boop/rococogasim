@@ -20,7 +20,7 @@
   const tx = () => TX[L] || TX.az;
 
   /* ---------- çələng ---------- */
-  const COLORS = ['#f3c969', '#e2364c', '#5fd08b', '#fff1cf', '#ff8a3d'];
+  const COLORS = ['#f1d9a0', '#d4b06a', '#ffe9b8', '#fff1cf', '#c99f55'];
   const top = $('#top');
   // hərəkət azaldılıbsa: statik DOM çələng; əks halda çələng aşağıdakı ayrıca canvas-da çəkilir (24 animasiyalı DOM işığı scroll-u ağırlaşdırırdı)
   if (R) { const gar = document.createElement('div'); gar.className = 'ny-gar'; gar.setAttribute('aria-hidden', 'true'); top.appendChild(gar);
@@ -58,7 +58,7 @@
       if (!on) return;
       if (now - lastG < 60) { requestAnimationFrame(draw); return; } lastG = now; // sayrışma yavaşdır: ~16 kadr/san kifayətdir
       const t = now / 1000; g.clearRect(0, 0, W, GH);
-      g.globalAlpha = 1; g.strokeStyle = '#3a2c1f'; g.lineWidth = 1.6; g.stroke(wire);
+      g.globalAlpha = 1; g.strokeStyle = '#6e4c37'; g.lineWidth = 1.6; g.stroke(wire);
       for (const b of bulbs) {
         const a = .3 + .7 * (.5 + .5 * Math.sin(t * b.w + b.p)) ** 2;
         g.globalAlpha = a; g.drawImage(glow[b.c], b.x - 20, b.y - 12, 40, 40);
@@ -137,7 +137,7 @@
     $('.lg', intro).insertAdjacentHTML('beforeend', `<div class="ny-iy" aria-hidden="true"><span>2</span><span>0</span><span>2</span><span>7</span></div><div class="ny-iw">${tx().iw}</div>`);
     const c = document.createElement('canvas'); c.className = 'ny-fw'; intro.prepend(c);
     const g = c.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 1.5), W = innerWidth, H = innerHeight; c.width = W * dpr; c.height = H * dpr; g.scale(dpr, dpr);
-    const P = [], FW = ['#f6dc9c', '#d4b06a', '#ff5468', '#fff6e0', '#7fe0a8'];
+    const P = [], FW = ['#f6dc9c', '#d4b06a', '#c99f55', '#fff6e0', '#e6c88a'];
     const shell = (x, y) => { const col = FW[(Math.random() * FW.length) | 0], n = 64; for (let k = 0; k < n; k++) { const a = (k / n) * Math.PI * 2, s = rnd(1.6, 3.6); P.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, l: 1, c: Math.random() < .25 ? '#fff6e0' : col }); } };
     [[.5, .2, 900], [.22, .3, 1350], [.78, .26, 1650], [.36, .14, 2150], [.66, .38, 2450]].forEach(([x, y, t]) => setTimeout(() => shell(W * x, H * y), t));
     let alive = true; const t0 = performance.now();
@@ -158,14 +158,14 @@
   for (let k = 0; k < 34; k++) sky += `<i class="st${k % 6 ? '' : ' b'}" style="left:${rnd(0, 100).toFixed(1)}%;top:${rnd(2, 88).toFixed(1)}%;--t:${rnd(2, 5).toFixed(1)}s;--d:${(-rnd(0, 5)).toFixed(1)}s"></i>`;
   sky += '<i class="sh" style="--x:78%;--y:12%"></i><i class="sh" style="--x:95%;--y:30%"></i></div>';
   // sallanan şarlar: kənarlarda, məzmunun üstünə düşmür
-  const BALLS = [['5%', 58, 26, 'radial-gradient(circle at 35% 30%,#ff8f9c,#b81e33 55%,#5e0a16)'], ['14%', 104, 20, 'radial-gradient(circle at 35% 30%,#fff3c4,#d4b06a 50%,#7d5a22)'],
-    ['85%', 120, 22, 'radial-gradient(circle at 35% 30%,#9ef0c0,#22603f 55%,#0c2919)'], ['94%', 66, 28, 'radial-gradient(circle at 35% 30%,#fff3c4,#d4b06a 50%,#7d5a22)']];
+  const BALLS = [['5%', 58, 26, 'radial-gradient(circle at 35% 30%,#fffaf1,#f4ead6 50%,#a88c66)'], ['14%', 104, 20, 'radial-gradient(circle at 35% 30%,#fff3c4,#d4b06a 50%,#7d5a22)'],
+    ['85%', 120, 22, 'radial-gradient(circle at 35% 30%,#d9a37c,#8a5236 55%,#3c2217)'], ['94%', 66, 28, 'radial-gradient(circle at 35% 30%,#fff3c4,#d4b06a 50%,#7d5a22)']];
   const balls = `<div class="ny-bbs">${BALLS.map(([x, l, s, g], k) => `<span class="ny-ball" role="presentation" style="--x:${x};--l:${l}px;--s:${s}px;--g:${g};--t:${(2.2 + k * .45).toFixed(2)}s;--d:${(-k * .7).toFixed(1)}s"><b></b></span>`).join('')}</div>`;
-  // çələng-halqa (küknar yarpaqları, giləmeyvə, qızılı şarlar, qırmızı bant) — loqo ortada
-  const FIR = ['#22603f', '#2f7a52', '#174a30', '#3d8f63', '#1b5236'];
-  let wr = '<svg class="wr" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="nyR" cx=".35" cy=".3"><stop offset="0" stop-color="#ff8f9c"/><stop offset=".55" stop-color="#b81e33"/><stop offset="1" stop-color="#5e0a16"/></radialGradient>'
+  // çələng-halqa (qızılı yarpaqlar, süd rəngli giləmeyvə, qızılı şarlar və bant) — loqo ortada
+  const FIR = ['#a8803d', '#c99f55', '#7d5a22', '#d4b06a', '#8f6c33'];
+  let wr = '<svg class="wr" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="nyR" cx=".35" cy=".3"><stop offset="0" stop-color="#fffaf1"/><stop offset=".55" stop-color="#f4ead6"/><stop offset="1" stop-color="#a88c66"/></radialGradient>'
     + '<radialGradient id="nyG" cx=".35" cy=".3"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#d4b06a"/><stop offset="1" stop-color="#7d5a22"/></radialGradient>'
-    + '<linearGradient id="nyB" x1="0" x2="1"><stop offset="0" stop-color="#7d0f1f"/><stop offset=".5" stop-color="#d4283f"/><stop offset="1" stop-color="#7d0f1f"/></linearGradient></defs>';
+    + '<linearGradient id="nyB" x1="0" x2="1"><stop offset="0" stop-color="#8a6a2b"/><stop offset=".5" stop-color="#e6c88a"/><stop offset="1" stop-color="#8a6a2b"/></linearGradient></defs>';
   const N = 150;
   for (let k = 0; k < N; k++) {
     const ring = k % 3, a = (k / N) * Math.PI * 2 + ring * .09, r = [72, 81, 89][ring] + rnd(-2.5, 2.5), x = 100 + Math.cos(a) * r, y = 100 + Math.sin(a) * r;
@@ -178,7 +178,7 @@
   for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2 - .6, r = 86; // qızılı şarlar
     wr += `<circle class="lf" style="--d:${(1.1 + k * .06).toFixed(2)}s" cx="${(100 + Math.cos(a) * r).toFixed(1)}" cy="${(100 + Math.sin(a) * r).toFixed(1)}" r="5.5" fill="url(#nyG)"/>`; }
   wr += '<g class="bo"><path fill="url(#nyB)" d="M100 176c-6-10-26-20-32-12s6 20 32 14z"/><path fill="url(#nyB)" d="M100 176c6-10 26-20 32-12s-6 20-32 14z"/>'
-    + '<path fill="#9e1529" d="M98 178l-12 22 8-3 3 7 6-24zM102 178l12 22-8-3-3 7-6-24z"/><circle cx="100" cy="177" r="5.5" fill="#c4233a"/></g></svg>';
+    + '<path fill="#a8803d" d="M98 178l-12 22 8-3 3 7 6-24zM102 178l12 22-8-3-3 7-6-24z"/><circle cx="100" cy="177" r="5.5" fill="#f1d9a0"/></g></svg>';
   const mk = $('.mk', hero);
   const wrap = document.createElement('div'); wrap.className = 'ny-wr'; wrap.innerHTML = wr;
   mk.replaceWith(wrap); wrap.appendChild(mk);
@@ -215,8 +215,8 @@
     wrap.style.transform = `translateY(${y * .22}px) scale(${1 - y * .00035})`; wrap.style.opacity = String(Math.max(0, 1 - y / 620)); }); }, { passive: true }); }
 
   /* ---------- Bayram seçimi: hədiyyə kimi bağlı kartlar ---------- */
-  const BOW = '<svg viewBox="0 0 84 64" aria-hidden="true"><path fill="#b81e33" d="M42 30C30 8 6 4 6 20s24 16 36 10z"/><path fill="#d4283f" d="M42 30C54 8 78 4 78 20S54 36 42 30z"/>'
-    + '<path fill="#8f1426" d="M40 32 28 60l8-4 4 8 4-30zM44 32l12 28-8-4-4 8-4-30z"/><ellipse cx="42" cy="30" rx="8" ry="7" fill="#c4233a"/><path d="M20 14c6 0 14 6 20 14" stroke="#ff8f9c" stroke-width="2" fill="none" opacity=".6"/></svg>';
+  const BOW = '<svg viewBox="0 0 84 64" aria-hidden="true"><path fill="#c99f55" d="M42 30C30 8 6 4 6 20s24 16 36 10z"/><path fill="#e6c88a" d="M42 30C54 8 78 4 78 20S54 36 42 30z"/>'
+    + '<path fill="#a8803d" d="M40 32 28 60l8-4 4 8 4-30zM44 32l12 28-8-4-4 8-4-30z"/><ellipse cx="42" cy="30" rx="8" ry="7" fill="#f1d9a0"/><path d="M20 14c6 0 14 6 20 14" stroke="#fff3c4" stroke-width="2" fill="none" opacity=".6"/></svg>';
   const gio = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; gio.unobserve(e.target); const el = e.target;
     setTimeout(() => { el.classList.add('ny-open'); const r = el.getBoundingClientRect(); burst(r.left + r.width * .64, r.top + r.height * .3, 14, 1); setTimeout(() => $('.ny-rib', el)?.remove(), 1000); }, 350 + (+el.dataset.k || 0) * 260);
   }), { threshold: .6 });
@@ -227,7 +227,7 @@
   };
 
   /* ---------- bölmələr ---------- */
-  const SB = ['radial-gradient(circle at 35% 30%,#ff8f9c,#b81e33 55%,#5e0a16)', 'radial-gradient(circle at 35% 30%,#fff3c4,#d4b06a 50%,#7d5a22)', 'radial-gradient(circle at 35% 30%,#9ef0c0,#22603f 55%,#0c2919)'];
+  const SB = ['radial-gradient(circle at 35% 30%,#fffaf1,#f4ead6 50%,#a88c66)', 'radial-gradient(circle at 35% 30%,#fff3c4,#d4b06a 50%,#7d5a22)', 'radial-gradient(circle at 35% 30%,#d9a37c,#8a5236 55%,#3c2217)'];
   const sio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('ny-in'); sio.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
   const _menu = window.renderMenu;
   window.renderMenu = function () {

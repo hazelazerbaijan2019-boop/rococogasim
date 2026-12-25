@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rococo Coffee · Menyu</title>
+<title>Rococco · sınaq menyusu</title>
+<meta name="robots" content="noindex">
 <meta name="description" content="Rococo Coffee, Bakı — qəhvə, matcha, soyuq içkilər, milkşeyklər və desertlər: menyu və qiymətlər.">
-<meta name="theme-color" content="#120d0a">
+<meta name="theme-color" content="#2a1710">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@1,500&family=Commissioner:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --blue:#d4b06a; --blue-d:#e6c88a; --tint:#1d1611; --tint2:#271e17; --ink:#f4ead6; --ink2:#d9ccb4; --mute:#a3937c; --line:#33281f; --paper:#120d0a; --on:#1a110b; --gold-g:linear-gradient(135deg,#f1d9a0,#c99f55 45%,#a57a36);
+  --blue:#d4b06a; --blue-d:#e6c88a; --tint:#381f15; --tint2:#43281c; --ink:#f4ead6; --ink2:#d9ccb4; --mute:#c4aa8c; --line:#573828; --paper:#2a1710; --on:#2a1710; --gold-g:linear-gradient(135deg,#f1d9a0,#c99f55 45%,#a57a36);
   --ease:cubic-bezier(.2,.7,.1,1); --spring:cubic-bezier(.34,1.56,.64,1);
   --gut:clamp(16px,4vw,48px); --serif:'Marcellus',Georgia,serif; --ital:'Cormorant Garamond',Georgia,serif;
 }
@@ -29,7 +30,7 @@ button{background:none;border:0;cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
 
 /* ---------- açılış: kruasan halqaları soldan sağa açılır ---------- */
-.intro{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 40%,#2a1d13,#0c0907 70%);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+.intro{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 40%,#4a2b1d,#20100a 70%);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
 .intro.out{opacity:0;visibility:hidden}
 .intro .lg{display:grid;justify-items:center;gap:16px;color:var(--blue)}
 .intro .mk{width:min(48vw,220px);aspect-ratio:1680/1600;color:var(--blue);clip-path:circle(0% at 50% 50%);animation:sweep 1.2s var(--ease) .1s forwards}
@@ -39,7 +40,7 @@ button{background:none;border:0;cursor:pointer}
 @keyframes rise{to{opacity:1;transform:none}}
 
 /* ---------- üst zolaq ---------- */
-.top{position:sticky;top:0;z-index:40;background:rgba(18,13,10,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
+.top{position:sticky;top:0;z-index:40;background:rgba(42,23,16,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
 .top .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;height:62px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--blue)}
 .brand .mk{width:38px;height:36px}
@@ -84,7 +85,7 @@ button{background:none;border:0;cursor:pointer}
 .fc{flex:0 0 min(64vw,260px);scroll-snap-align:start;position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;text-align:left;color:#fff;background:var(--tint)}
 .fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .fc:hover img{transform:scale(1.06)}
-.fc::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(12,8,5,.88));box-shadow:inset 0 0 0 1px rgba(212,176,106,.35);border-radius:inherit}
+.fc::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(32,16,10,.88));box-shadow:inset 0 0 0 1px rgba(212,176,106,.35);border-radius:inherit}
 .fc span{position:absolute;left:16px;right:16px;bottom:14px;z-index:1}
 .fc b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.12;letter-spacing:.01em}
 .fc em{font-style:normal;font-weight:600;font-size:14px;color:var(--blue);font-variant-numeric:tabular-nums}
@@ -121,7 +122,7 @@ button{background:none;border:0;cursor:pointer}
 .row.in{opacity:1;transform:none}
 .row .nm{display:flex;align-items:baseline;gap:8px;min-width:0}
 .row .nm b{font-weight:700;font-size:15px;flex:0 1 auto}
-.row .nm i{flex:1;min-width:16px;border-bottom:1.5px dotted #5a4a39;transform:translateY(-4px)}
+.row .nm i{flex:1;min-width:16px;border-bottom:1.5px dotted #80604a;transform:translateY(-4px)}
 .row .nm .price{flex:0 0 auto}
 .row .sz{font-size:12.5px;color:var(--mute);margin-top:2px}
 .row .sz b{color:var(--blue);font-weight:800}
@@ -132,13 +133,13 @@ button{background:none;border:0;cursor:pointer}
 /* ---------- panel (detal / seçimim / məlumat) ---------- */
 .sheet{position:fixed;inset:0;z-index:80;visibility:hidden;transition:visibility 0s .5s}
 .sheet.on{visibility:visible;transition:none}
-.sheet .bg{position:absolute;inset:0;background:rgba(5,3,2,.66);opacity:0;transition:opacity .4s}
+.sheet .bg{position:absolute;inset:0;background:rgba(20,9,5,.66);opacity:0;transition:opacity .4s}
 .sheet.on .bg{opacity:1}
-.sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:92svh;overflow:auto;background:#17110d;box-shadow:0 -1px 0 rgba(212,176,106,.35);border-radius:26px 26px 0 0;transform:translateY(100%);transition:transform .55s var(--ease);padding-bottom:max(20px,env(safe-area-inset-bottom))}
+.sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:92svh;overflow:auto;background:#311b12;box-shadow:0 -1px 0 rgba(212,176,106,.35);border-radius:26px 26px 0 0;transform:translateY(100%);transition:transform .55s var(--ease);padding-bottom:max(20px,env(safe-area-inset-bottom))}
 .sheet.on .pn{transform:none}
-.sheet .grab{position:sticky;top:0;z-index:2;display:flex;justify-content:center;padding:10px 0 4px;background:linear-gradient(#17110d 70%,transparent)}
-.sheet .grab i{width:42px;height:5px;border-radius:5px;background:#4a3c2e}
-.sheet .x{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(23,17,13,.9);color:var(--ink);display:grid;place-items:center;font-size:20px;box-shadow:inset 0 0 0 1px var(--line)}
+.sheet .grab{position:sticky;top:0;z-index:2;display:flex;justify-content:center;padding:10px 0 4px;background:linear-gradient(#311b12 70%,transparent)}
+.sheet .grab i{width:42px;height:5px;border-radius:5px;background:#6e4c37}
+.sheet .x{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(49,27,18,.9);color:var(--ink);display:grid;place-items:center;font-size:20px;box-shadow:inset 0 0 0 1px var(--line)}
 .det .hero2{margin:-26px 0 0;aspect-ratio:4/4.4;overflow:hidden;background:var(--tint)}
 .det .hero2 img{width:100%;height:100%;object-fit:cover}
 .det .hero2.noimg{aspect-ratio:auto;height:120px;display:grid;place-items:center;color:var(--blue);opacity:.25}
@@ -168,7 +169,7 @@ button{background:none;border:0;cursor:pointer}
 @keyframes bump{40%{transform:scale(1.04)}}
 .tray .c{display:flex;align-items:center;gap:10px;font-weight:700}
 .tray .c i{min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:var(--on);color:var(--blue);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}
-.tray .go{height:42px;padding:0 16px;border-radius:13px;background:rgba(26,17,11,.14);font-weight:800;display:flex;align-items:center;gap:8px}
+.tray .go{height:42px;padding:0 16px;border-radius:13px;background:rgba(42,23,16,.14);font-weight:800;display:flex;align-items:center;gap:8px}
 .dot{position:fixed;z-index:90;width:14px;height:14px;border-radius:50%;background:var(--blue);pointer-events:none;transition:transform .7s cubic-bezier(.5,-.3,.6,1),opacity .7s}
 .cart .in2{padding:8px var(--gut) 6px}
 .cart h3{font-family:var(--serif);font-weight:400;font-size:34px;color:var(--ink)}
@@ -198,12 +199,12 @@ button{background:none;border:0;cursor:pointer}
 .info li b{display:block;font-size:14.5px}
 .info li small{color:var(--mute);font-size:12.5px}
 
-.gpill{height:42px;padding:0 12px 0 9px;border-radius:13px;background:#f6efe2;color:#1a110b;display:flex;align-items:center;gap:8px;box-shadow:0 0 0 1.5px var(--blue),0 4px 14px rgba(0,0,0,.4);transition:transform .4s var(--spring)}
+.gpill{height:42px;padding:0 12px 0 9px;border-radius:13px;background:#f6efe2;color:#2a1710;display:flex;align-items:center;gap:8px;box-shadow:0 0 0 1.5px var(--blue),0 4px 14px rgba(0,0,0,.4);transition:transform .4s var(--spring)}
 .gpill:hover{transform:translateY(-1px) scale(1.03)}
 .gpill .gs{display:flex;flex-direction:column;gap:2px;line-height:1}
 .gpill b{font-size:11.5px;font-weight:800}
 .stars{display:flex;gap:1px}
-.stars svg{width:9px;height:9px;fill:#f5b301}
+.stars svg{width:9px;height:9px;fill:#d4b06a}
 .gpill:hover .stars svg,.gpill.tw .stars svg{animation:twinkle .6s var(--ease) both}
 .stars svg:nth-child(2){animation-delay:.05s}.stars svg:nth-child(3){animation-delay:.1s}.stars svg:nth-child(4){animation-delay:.15s}.stars svg:nth-child(5){animation-delay:.2s}
 @keyframes twinkle{50%{transform:scale(1.5) rotate(20deg)}}
@@ -218,7 +219,7 @@ button{background:none;border:0;cursor:pointer}
 .club small{display:block;font-size:14px;font-weight:600;line-height:1.35;margin-top:3px}
 .club em{font-style:normal;font-weight:700;font-size:14px;background:var(--on);color:#f1d9a0;padding:11px 16px;border-radius:14px;white-space:nowrap}
 .club .st{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
-.club .st i{aspect-ratio:1;max-height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.6px rgba(26,17,11,.55)}
+.club .st i{aspect-ratio:1;max-height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.6px rgba(42,23,16,.55)}
 .club .st i.f{background:var(--on)}
 .club .st i.g{display:grid;place-items:center;background:var(--on);color:#f1d9a0;box-shadow:none}
 .club .st i.g svg{width:62%;height:62%}
@@ -233,7 +234,7 @@ button{background:none;border:0;cursor:pointer}
 .loy .join{margin-top:14px}
 .loy .join .big{height:54px;font-size:16px}
 .loy .steps.after{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-.lcard{position:relative;margin-top:16px;border-radius:24px;padding:20px;color:var(--ink);background:radial-gradient(circle at 85% 0%,rgba(212,176,106,.28),transparent 55%),linear-gradient(150deg,#2a1d13,#120c08 60%,#1e150e);box-shadow:0 30px 60px -30px rgba(0,0,0,.95),inset 0 0 0 1px rgba(212,176,106,.55);overflow:hidden;transform-style:preserve-3d}
+.lcard{position:relative;margin-top:16px;border-radius:24px;padding:20px;color:var(--ink);background:radial-gradient(circle at 85% 0%,rgba(212,176,106,.28),transparent 55%),linear-gradient(150deg,#4a2b1d,#2a1710 60%,#3c2217);box-shadow:0 30px 60px -30px rgba(0,0,0,.95),inset 0 0 0 1px rgba(212,176,106,.55);overflow:hidden;transform-style:preserve-3d}
 .lcard::after{content:'';position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(241,217,160,.22) 50%,transparent 58%);transform:translateX(-60%);animation:sheen 1.6s .4s ease-in-out 1 both;pointer-events:none}
 @keyframes sheen{to{transform:translateX(60%)}}
 .lcard .t{display:flex;justify-content:space-between;align-items:center}
@@ -243,11 +244,11 @@ button{background:none;border:0;cursor:pointer}
 .lcard .nm{font-family:var(--serif);font-size:25px;font-weight:400;line-height:1.15;letter-spacing:.01em}
 .lcard .id{font-size:13px;letter-spacing:.06em;color:var(--mute);font-variant-numeric:tabular-nums;margin-top:3px}
 .lcard .qr{flex:0 0 auto;width:118px;height:118px;border-radius:14px;background:#fff;padding:8px;display:none;cursor:zoom-in;position:relative}
-.lcard .qr::after{content:'';position:absolute;right:-6px;bottom:-6px;width:26px;height:26px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a110b' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6'/%3E%3C/svg%3E") center/14px no-repeat}
+.lcard .qr::after{content:'';position:absolute;right:-6px;bottom:-6px;width:26px;height:26px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1710' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6'/%3E%3C/svg%3E") center/14px no-repeat}
 .lcard .mid{align-items:center}
 .qrtip{margin-top:10px;font-size:13px;color:var(--mute);text-align:center}
 /* böyüdülmüş QR */
-.qrbig{position:fixed;inset:0;z-index:95;background:rgba(8,5,3,.92);display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.qrbig{position:fixed;inset:0;z-index:95;background:rgba(32,16,10,.92);display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 .qrbig.on{opacity:1;visibility:visible;transition:opacity .3s}
 .qrbig .bx{width:min(86vw,400px);text-align:center;transform:scale(.92);transition:transform .4s var(--spring)}
 .qrbig.on .bx{transform:none}
@@ -278,6 +279,8 @@ button{background:none;border:0;cursor:pointer}
 .join input{height:50px;border-radius:14px;border:1.5px solid var(--line);padding:0 14px;font-size:16px;background:var(--tint);color:var(--ink)}
 .join .jb{display:grid;gap:4px;font-size:13px;opacity:.8;text-align:left}
 .join .jb input{opacity:1;width:100%}
+.join input{color-scheme:dark}
+input::placeholder{color:var(--mute);opacity:1}
 .join input:focus{outline:none;border-color:var(--blue)}
 .loy .small{margin-top:10px;font-size:12.5px;color:var(--mute)}
 .ext{margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;line-height:1.45;color:var(--ink2)}
@@ -289,11 +292,11 @@ button{background:none;border:0;cursor:pointer}
 /* rəy bloku */
 .revbox{margin:34px auto 0;max-width:560px;text-align:center;padding:22px 18px;border-radius:22px;box-shadow:inset 0 0 0 1.5px var(--line)}
 .revbox .bs{display:flex;justify-content:center;gap:6px}
-.revbox .bs svg{width:30px;height:30px;fill:#f5b301}
+.revbox .bs svg{width:30px;height:30px;fill:#d4b06a}
 .revbox h3{font-family:var(--serif);font-weight:400;font-size:28px;color:var(--ink);margin-top:10px}
 .revbox p{color:var(--mute);font-size:13.5px;margin-top:4px}
-.revbox a{margin-top:14px;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 14px;border-radius:14px;background:#f6efe2;color:#1a110b;font-weight:600;font-size:14px}
-footer{margin-top:60px;padding:46px 0 120px;background:linear-gradient(#120d0a,#0b0806);border-top:1px solid var(--line);text-align:center;color:var(--blue)}
+.revbox a{margin-top:14px;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 14px;border-radius:14px;background:#f6efe2;color:#2a1710;font-weight:600;font-size:14px}
+footer{margin-top:60px;padding:46px 0 120px;background:linear-gradient(#2a1710,#20100a);border-top:1px solid var(--line);text-align:center;color:var(--blue)}
 footer .mk{width:84px;aspect-ratio:1680/1600;margin:0 auto}
 footer .wd{width:170px;aspect-ratio:1800/348;margin:10px auto 0}
 footer .tg{width:90px;aspect-ratio:980/180;margin:6px auto 0}
@@ -557,8 +560,11 @@ const MINI = '<svg viewBox="0 0 240 220" aria-hidden="true"><use href="#rc-bean"
 const CUP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 10h11v4a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H15"/><path d="M9 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3"/></svg>';
 /* kart serverdədir (Rococo kassası möhürü oradan vurur); telefonda yalnız son vəziyyət saxlanılır */
 /* loyallıq DF Loyalty serverindədir (kartlar, kassa və rəhbər paneli orada) */
-const LOY_API = 'https://rococo-emenu.madatovalakbar.workers.dev/api/';
-const api = (path, opt) => fetch(LOY_API + path, opt).then(r => r.json().then(d => r.ok ? d : Promise.reject(d)));
+/* SINAQ SURƏTİ: real loyallıq serverinə heç nə getmir, kart yalnız bu brauzerdə yaranır */
+const api = async (path, opt) => {
+  if (path === 'join') return { id: 'RC00000000', name: JSON.parse(opt.body).name, stamps: 0, rewards: 0, total: 0 };
+  const me = getLoy(); if (me) return me; throw { error: 'notfound' };
+};
 let loyPoll = 0;
 /* QR oxuducu tətbiqinin daxili brauzeri kartı yadda saxlamır: Safari/Chrome-da açmağı təklif edir, kart ?club= ilə ora keçir */
 const EXT_OS = (() => { const ua = navigator.userAgent || ''; if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios'; if (/Android/.test(ua)) return 'android'; return ''; })();
@@ -679,8 +685,8 @@ if (reduce || seen || /[?&]nointro\b/.test(location.search)) intro.remove();
 else { const out = () => { intro.classList.add('out'); setTimeout(() => intro.remove(), 700); }; intro.addEventListener('click', out); setTimeout(out, 1900); }
 </script>
 <script src="rc-pos.js?v=3"></script>
-<link rel="stylesheet" href="ny.css?v=1">
-<script src="ny.js?v=1"></script>
+<link rel="stylesheet" href="ny.css?v=2">
+<script src="ny.js?v=2"></script>
 <script>/* loyallıq kartı Yeni il sayğacından yuxarıda dursun ki, ilk ekranda görünsün */
 (() => { const l = document.querySelector('#hero .ny-lbl'), c = document.getElementById('club'); if (l && c) l.before(c); })();
 </script>
