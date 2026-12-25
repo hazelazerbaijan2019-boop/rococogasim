@@ -37,17 +37,17 @@
   const show = (el, a, y) => { el.style.opacity = a; el.style.visibility = a > .01 ? 'visible' : 'hidden'; el.style.transform = `translateY(${y}px)`; };
 
   function draw() {
-    const f = p < .5 ? p / .5 * L0 : L0 + seg(p, .53, .76) * (N - 1 - L0); around(Math.round(f)); dirty = false;
+    const f = p < .36 ? p / .36 * L0 : L0 + seg(p, .38, .56) * (N - 1 - L0); around(Math.round(f)); dirty = false;
     const a = near(Math.floor(f)), b = Math.min(N - 1, Math.floor(f) + 1), mix = f < L0 && fr[b] && a === Math.floor(f) ? f - a : 0;
     const key = (f >= L0 ? near(Math.round(f)) : a) + '|' + mix.toFixed(2);
     if (a >= 0 && key !== drawn) { drawn = key; g.globalAlpha = 1; g.drawImage(fr[f >= L0 ? near(Math.round(f)) : a], 0, 0, cv.width, cv.height); if (mix > .02) { g.globalAlpha = mix; g.drawImage(fr[b], 0, 0, cv.width, cv.height); } }
-    if (p > .7 && lang !== L) labels();
-    its.forEach((o) => { // yuxarıdan masaya qonur: kölgəsi yaxınlaşdıqca tündləşir
+    if (p > .5 && lang !== L) labels();
+    its.forEach((o) => { // bir-bir, növbə ilə (data-at): biri qonub bitəndən sonra o biri gəlir; yuxarıdan masaya qonur: kölgəsi yaxınlaşdıqca tündləşir
       const t = seg(p, o.at, o.at + .085), e = 1 - Math.pow(1 - t, 3); o.el.style.visibility = t > 0 ? 'visible' : 'hidden';
       if (o.sd) { o.im.style.transform = `translateY(${-26 * (1 - e)}%) scale(${1 + .14 * (1 - e)})`; o.im.style.opacity = Math.min(1, t * 3); o.sd.style.opacity = e * e; }
       o.lb.style.opacity = seg(t, .7, 1);
     });
-    const a0 = 1 - seg(p, .02, .08), a1 = seg(p, .86, .93);
+    const a0 = 1 - seg(p, .014, .057), a1 = seg(p, .9, .96);
     show(t0, a0, -24 * (1 - a0)); show(hint, a0, 0); show(t1, a1, 14 * (1 - a1)); shade.style.opacity = Math.max(a0, a1, .12);
   }
   function tick(now) {

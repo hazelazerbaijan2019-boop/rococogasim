@@ -1,5 +1,5 @@
 /* İlk səhifə: süd tökülür, köpükdə loqo yaranır, kamera masaya enir, masa dolur (pour.js) */
-.pour { position: relative; height: calc(100lvh - 117px + 170vh); background: var(--paper); }
+.pour { position: relative; height: calc(100lvh - 117px + 240vh); background: var(--paper); }
 .pour-in { position: sticky; top: 117px; height: calc(100lvh - 117px); overflow: hidden; isolation: isolate; background: #4b2814; }
 .pour-cam { position: absolute; }
 .pour-cam img, .pour-cam canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
