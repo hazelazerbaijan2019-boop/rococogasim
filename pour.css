@@ -27,9 +27,9 @@
 @media (min-width: 900px) {
   .it { --x: var(--px); --y: var(--py); --w: var(--pw); }
   .it .lb { font-size: 14px; }
-  .pour-t { text-align: left; top: 50%; right: auto; left: max(var(--gut), calc(50vw - 590px)); width: min(26vw, 340px); padding: 0; translate: 0 -50%; }
+  .pour-t { text-align: left; top: 50%; right: auto; left: max(var(--gut), 6vw); width: min(24vw, 400px); padding: 0; translate: 0 -50%; }
   .pour-t h1, .pour-t h2 { font-size: clamp(26px, 2.7vw, 46px); }
-  #pt1 { width: min(17vw, 230px); } #pt1 h2 { font-size: clamp(26px, 2.6vw, 40px); }
+  #pt1 { width: 17vw; } #pt1 h2 { font-size: clamp(26px, 2.6vw, 40px); }
   .pour-sh { background: linear-gradient(90deg, rgba(42,23,16,.93), rgba(42,23,16,.66) 24%, rgba(42,23,16,0) 42%); }
 }
 @media (prefers-reduced-motion: reduce) { .pour { height: calc(100lvh - 117px); } }
